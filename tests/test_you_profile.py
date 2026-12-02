@@ -472,9 +472,7 @@ async def test_entities_of_a_switched_off_you(
         hass.states.get("sensor.sanremo_you_steam_boiler_temperature").state == "45.2"
     )
     assert hass.states.get("sensor.sanremo_you_coffees_total").state == "231"
-    assert (
-        hass.states.get("sensor.sanremo_you_steam_boiler_setpoint").state == "128.0"
-    )
+    assert hass.states.get("sensor.sanremo_you_steam_boiler_setpoint").state == "128.0"
 
     boiler = hass.states.get("water_heater.sanremo_you")
     assert boiler.attributes["current_temperature"] == 42.2
