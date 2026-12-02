@@ -66,7 +66,6 @@ class MachineState:
     group_temperature: float | None = None
     group_setpoint: float | None = None
     steam_temperature: float | None = None
-    steam_temperature_setpoint: float | None = None
     steam_pressure: float | None = None
     steam_pressure_setpoint: float | None = None
     pump_pressure: float | None = None

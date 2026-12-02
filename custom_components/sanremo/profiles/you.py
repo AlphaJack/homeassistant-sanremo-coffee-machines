@@ -27,7 +27,6 @@ PARAM_STEAM_BOILER_PRESSURE: Final = 2
 PARAM_GROUP_TEMP: Final = 3
 
 # ── status[] indices ───────────────────────────────────────────────────────────
-ST_STATUS_PHASE: Final = 10
 ST_MACHINE_STATUS: Final = 12
 ST_ALARMS: Final = 13
 ST_WARNINGS: Final = 14
@@ -448,8 +447,6 @@ def _tank_level_ok(level: int, is_on: bool | None) -> bool | None:
 
 def _apply_settings(state: MachineState, settings: list[int]) -> None:
     """Decode the ``settings[]`` setpoint array."""
-    if len(settings) > SET_STEAM_TEMP:
-        state.steam_temperature_setpoint = settings[SET_STEAM_TEMP] / 10
     if len(settings) > SET_COFFEE_BOILER_TEMP:
         state.boiler_setpoint = settings[SET_COFFEE_BOILER_TEMP] / 10
         state.boiler_setpoint_min = YOU_BOILER_MIN_C

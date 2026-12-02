@@ -149,7 +149,6 @@ async def test_setpoints_follow_the_vendor_app(profile: YouProfile) -> None:
 
     assert state.boiler_setpoint == 91.0
     assert state.group_setpoint == 90.0
-    assert state.steam_temperature_setpoint == 128.0
     assert state.steam_pressure_setpoint == 1.7
 
     # Bounds of the vendor's own boiler control, not the Cube's 115-126.

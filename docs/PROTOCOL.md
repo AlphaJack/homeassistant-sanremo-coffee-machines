@@ -285,11 +285,12 @@ Ported from another project. The read side was then checked against a YOU on WiN
 second, against the vendor app (`you.html`, `you.js`), and against a week of
 recorded shots. Writes and the telemetry of a running shot are not re-tested.
 
-`key=150` returns `status[]` and `settings[]`. Status indices: `10` phase, `12`
-machine status, `13` alarms, `14` warnings, `15` group temp (÷10), `16` coffee
-boiler temp (÷10), `17` steam boiler temp (÷10), `18` steam pressure (÷100), `19`
-pump pressure (÷10), `20` shot volume (÷10), `21` group status, `22` dose time
-(÷10), `23` level sensor, `29` deep sleep, `30` flow (÷10), `31` paddle pressure.
+`key=150` returns `status[]` and `settings[]`. Status indices: `10`–`11` board
+serial number, `12` machine status, `13` alarms, `14` warnings, `15` group temp
+(÷10), `16` coffee boiler temp (÷10), `17` steam boiler temp (÷10), `18` steam
+pressure (÷100), `19` pump pressure (÷10), `20` shot volume (÷10), `21` group
+status, `22` dose time (÷10), `23` level sensor, `29` deep sleep, `30` flow (÷10),
+`31` paddle pressure.
 Machine status: `0` off, `1` on, `2` ECO, `3` deep sleep. Group status: `0` idle,
 `1`–`3` a dose key, `4` manual.
 
@@ -308,7 +309,6 @@ What the check settled:
   the machine on it reads `1` while there is water; a `0` came with alarm bit 1 and
   the "machine locked" warning when the tank ran dry mid-shot. The vendor app
   likewise only shows a low tank while the group is active.
-* The vendor app reads `10`–`11` as the board serial number, not a phase.
 
 `settings[0…3]`, all ÷10: steam boiler temperature, coffee boiler temperature,
 group temperature, steam pressure. The vendor's names for `1` and `2` are
