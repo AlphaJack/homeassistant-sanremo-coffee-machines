@@ -71,6 +71,9 @@
       "steam_temperature": {
         "default": "mdi:kettle-steam-outline"
       },
+      "steam_temperature_setpoint": {
+        "default": "mdi:kettle-steam-outline"
+      },
       "last_shot_time": {
         "default": "mdi:timer-outline"
       },

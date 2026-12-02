@@ -447,6 +447,8 @@ def _tank_level_ok(level: int, is_on: bool | None) -> bool | None:
 
 def _apply_settings(state: MachineState, settings: list[int]) -> None:
     """Decode the ``settings[]`` setpoint array."""
+    if len(settings) > SET_STEAM_TEMP:
+        state.steam_temperature_setpoint = settings[SET_STEAM_TEMP] / 10
     if len(settings) > SET_COFFEE_BOILER_TEMP:
         state.boiler_setpoint = settings[SET_COFFEE_BOILER_TEMP] / 10
         state.boiler_setpoint_min = YOU_BOILER_MIN_C

@@ -149,6 +149,7 @@ async def test_setpoints_follow_the_vendor_app(profile: YouProfile) -> None:
 
     assert state.boiler_setpoint == 91.0
     assert state.group_setpoint == 90.0
+    assert state.steam_temperature_setpoint == 128.0
     assert state.steam_pressure_setpoint == 1.7
 
     # Bounds of the vendor's own boiler control, not the Cube's 115-126.
@@ -471,6 +472,9 @@ async def test_entities_of_a_switched_off_you(
         hass.states.get("sensor.sanremo_you_steam_boiler_temperature").state == "45.2"
     )
     assert hass.states.get("sensor.sanremo_you_coffees_total").state == "231"
+    assert (
+        hass.states.get("sensor.sanremo_you_steam_boiler_setpoint").state == "128.0"
+    )
 
     boiler = hass.states.get("water_heater.sanremo_you")
     assert boiler.attributes["current_temperature"] == 42.2

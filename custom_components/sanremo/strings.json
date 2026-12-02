@@ -283,6 +283,9 @@
       "steam_temperature": {
         "name": "Steam boiler temperature"
       },
+      "steam_temperature_setpoint": {
+        "name": "Steam boiler setpoint"
+      },
       "pump_pressure": {
         "name": "Pump pressure"
       },
