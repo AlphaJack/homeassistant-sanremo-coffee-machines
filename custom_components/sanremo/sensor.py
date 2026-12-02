@@ -82,6 +82,14 @@ SENSORS: tuple[SanremoSensorDescription, ...] = (
         suggested_display_precision=0,
         value_fn=lambda state: state.steam_temperature,
     ),
+    SanremoSensorDescription(
+        key="steam_temperature_setpoint",
+        translation_key="steam_temperature_setpoint",
+        device_class=SensorDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        suggested_display_precision=0,
+        value_fn=lambda state: state.steam_temperature_setpoint,
+    ),
     # ── Pressures ─────────────────────────────────────────────────────────────
     SanremoSensorDescription(
         key="pump_pressure",
@@ -127,6 +135,7 @@ SENSORS: tuple[SanremoSensorDescription, ...] = (
         # No device class: VOLUME forbids MEASUREMENT, and this reading is live.
         native_unit_of_measurement=UnitOfVolume.MILLILITERS,
         state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
         value_fn=lambda state: state.shot_volume,
     ),
     # ── Coffee counters: periodic ones reset, so only the total accumulates ───
